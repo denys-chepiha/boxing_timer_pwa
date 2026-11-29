@@ -5,6 +5,7 @@ import { BoxTimerMark } from '@/components/BoxTimerMark/BoxTimerMark';
 import { IconButton } from '@/components/IconButton';
 import { ArrowLeftIcon } from '@/components/Icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { ScreenBody } from '@/components/ScreenBody/ScreenBody';
 // Styles
 import './ConfigurationLayout.css';
 
@@ -14,11 +15,10 @@ type Props = {
   saveLabel: string;
   onBack: () => void;
   onSave: () => void;
-  fields?: ReactNode;
   children: ReactNode;
 };
 
-export const ConfigurationLayout = ({ title, backLabel, saveLabel, onBack, onSave, fields, children }: Props) => (
+export const ConfigurationLayout = ({ title, backLabel, saveLabel, onBack, onSave, children }: Props) => (
   <main className="configuration-screen app-shell screen-enter">
     <header className="configuration-header">
       <div className="configuration-header__bar">
@@ -27,8 +27,7 @@ export const ConfigurationLayout = ({ title, backLabel, saveLabel, onBack, onSav
         <h1>{title}</h1>
         <PrimaryButton label={saveLabel} onPress={onSave} size="sm" />
       </div>
-      {fields}
     </header>
-    <div className="configuration-body scroll-area">{children}</div>
+    <ScreenBody label={title} contentClassName="configuration-body">{children}</ScreenBody>
   </main>
 );

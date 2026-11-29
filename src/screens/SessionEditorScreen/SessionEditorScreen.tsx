@@ -335,8 +335,9 @@ export const SessionEditorScreen = ({ navigation, route }: ScreenProps<'SessionE
   return (
     <ConfigurationLayout
       title={current ? 'Edit workout' : 'New workout'}
-      backLabel="Close" saveLabel="Save" onBack={() => navigation.goBack()} onSave={save} fields={fields}
+      backLabel="Close" saveLabel="Save" onBack={() => navigation.goBack()} onSave={save}
     >
+      {fields}
       <div className="editor-grid">
         <section className="config-section editor-category">
           <h2>Category</h2>

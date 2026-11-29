@@ -22,7 +22,7 @@ Avoid generic fitness dashboards, decorative gamification, and navigation that u
 
 ## Design Principles
 
-- Keep the current task and primary controls visible.
+- Keep each screen header visible. The library, editor, and settings scroll below it, including their footer. The live timer fills the viewport and keeps its controls in view throughout a workout.
 - Make repeated workout setup fast by carrying useful configuration forward.
 - Reveal advanced controls in the context of the round they affect.
 - Prefer familiar, touch-friendly controls that remain clear under gym conditions.

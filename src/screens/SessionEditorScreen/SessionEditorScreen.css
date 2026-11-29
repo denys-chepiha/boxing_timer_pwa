@@ -123,7 +123,7 @@
 .editor-program .required-label { font-size: .72rem; }
 
 @media (min-width: 760px) {
-  .configuration-header .workout-fields {
+  .workout-fields {
     grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
     gap: 12px;
     padding-top: 22px;
@@ -149,6 +149,6 @@
 }
 
 @media (orientation: landscape) and (max-height: 510px) {
-  .configuration-header .workout-fields { padding-top: 5px; }
+  .workout-fields { padding-top: 5px; }
   .workout-fields__name, .workout-fields__type { padding-block: 4px; min-height: 44px; }
 }

@@ -8,7 +8,7 @@
   max-width: 1272px;
   justify-content: flex-end;
   margin: auto;
-  padding: 6px max(20px, env(safe-area-inset-right));
+  padding: 6px max(20px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
 }
 .chepio-footer a { display: grid; min-height: 36px; align-items: center; }
 .chepio-footer img { display: block; object-fit: contain; opacity: .25; filter: grayscale(1) brightness(.25); }

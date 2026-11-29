@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { BoxTimerMark } from '@/components/BoxTimerMark/BoxTimerMark';
 import { useSessions } from '@/app/SessionsProvider';
 import { PlusIcon, SearchIcon, SettingsIcon, TimerIcon } from '@/components/Icons';
+import { ScreenBody } from '@/components/ScreenBody/ScreenBody';
 import { SessionCard } from '@/components/SessionCard/SessionCard';
 // Types
 import type { ScreenProps } from '@/navigation/RootNavigator';
@@ -44,7 +45,7 @@ export const SessionsListScreen = ({ navigation }: ScreenProps<'SessionsList'>) 
   const hasFilters = Boolean(search.trim()) || activeFilter !== 'all';
 
   return (
-    <main className="library">
+    <main className="app-shell library">
       <header className="library-header">
         <div className="library-header__inside">
           <div className="box-wordmark" aria-label="Box Timer">
@@ -58,7 +59,7 @@ export const SessionsListScreen = ({ navigation }: ScreenProps<'SessionsList'>) 
         </div>
       </header>
 
-      <div className="library-body">
+      <ScreenBody label="Workout library" contentClassName="library-body">
         <section className="builder-cover" aria-labelledby="builder-title">
           <img className="builder-cover__photo" src={imageBase + '.webp'}
             srcSet={imageBase + '-700.webp 700w, ' + imageBase + '.webp 1250w'}
@@ -118,7 +119,7 @@ export const SessionsListScreen = ({ navigation }: ScreenProps<'SessionsList'>) 
             )}
           </div>
         </section>
-      </div>
+      </ScreenBody>
     </main>
   );
 };

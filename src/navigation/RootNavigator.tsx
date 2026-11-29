@@ -81,9 +81,6 @@ export const RootNavigator = () => {
 
   const navigate = useCallback<Navigation['navigate']>((name, params) => {
     setStack((prev) => [...prev, { name, params }]);
-    if (typeof window !== 'undefined') {
-      window.scrollTo(0, 0);
-    }
   }, []);
 
   const goBack = useCallback(() => {

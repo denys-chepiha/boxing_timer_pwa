@@ -32,6 +32,7 @@ describe('App navigation flow', () => {
     // Start it.
     await user.click(screen.getByRole('button', { name: 'Start' }));
     expect(screen.getByText('LIVE SESSION')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Developed by Chepio' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
   });
 
@@ -45,6 +46,32 @@ describe('App navigation flow', () => {
 
     await user.click(screen.getByRole('button', { name: 'Back' }));
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Programs' })).toBeInTheDocument());
+  });
+
+  it('keeps the header outside the scrollable content on each setup screen', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const expectScrollRegion = (name: string, control: HTMLElement) => {
+      const region = screen.getByRole('region', { name });
+      const header = screen.getByRole('main').querySelector('header');
+      expect(header).toBeInTheDocument();
+      expect(region).not.toContainElement(header);
+      expect(header).not.toContainElement(region);
+      expect(region).toContainElement(control);
+      expect(within(region).getByRole('link', { name: 'Developed by Chepio' })).toBeVisible();
+      expect(region).toHaveAttribute('tabindex', '0');
+    };
+
+    const create = await screen.findByRole('button', { name: 'Create program' });
+    expectScrollRegion('Workout library', create);
+    await user.click(create);
+    expectScrollRegion('New workout', screen.getByRole('textbox', { name: 'Workout name' }));
+    expect(screen.getByRole('button', { name: 'Save' }).closest('header')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    expectScrollRegion('Settings', screen.getByRole('heading', { name: 'Boxers' }));
   });
 
   it('filters and searches the saved programs', async () => {
