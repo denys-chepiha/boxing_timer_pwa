@@ -3,11 +3,12 @@ import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 // Components
+import { InstructionField } from '@/components/InstructionField/InstructionField';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TimeWheelField } from '@/components/TimeWheelField';
 
-// Consts
-import { plainTextInputProps } from '@/consts/forms';
+// Hooks
+import { useSheetFocus } from '@/hooks/useSheetFocus';
 
 // Styles
 import './PartnerConfigSheet.css';
@@ -64,19 +65,7 @@ const PartnerConfigSheetComponent = ({
     return () => clearTimeout(timeout);
   }, [open]);
 
-  useEffect(() => {
-    if (!mounted) {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mounted, onClose]);
+  const dialogProps = useSheetFocus(mounted && open, onClose);
 
   if (!mounted) {
     return null;
@@ -84,6 +73,7 @@ const PartnerConfigSheetComponent = ({
 
   return createPortal(
     <div
+      {...dialogProps}
       role="dialog"
       aria-modal="true"
       aria-label="Partner configuration"
@@ -153,19 +143,16 @@ const PartnerConfigSheetComponent = ({
         >
           Partner instructions <span className="optional-label">(optional)</span>
         </label>
-        <textarea
-          {...plainTextInputProps}
+        <InstructionField
           id="partner-training-instructions"
           aria-label="Workout instructions"
           value={description ?? ''}
-          onChange={(event) => onDescriptionChange(event.target.value)}
+          onChange={onDescriptionChange}
           placeholder={
             defaultDescription
               ? `Uses round instructions: ${defaultDescription}`
               : 'Uses the round instructions'
           }
-          rows={3}
-          className="text-field"
         />
       </div>
     </div>,

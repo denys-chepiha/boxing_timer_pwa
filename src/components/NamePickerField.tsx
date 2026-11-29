@@ -1,8 +1,12 @@
+// Core
 import { memo, useState } from 'react';
 import { createPortal } from 'react-dom';
-
-import { CheckIcon, ChevronDownIcon } from '@/components/Icons';
+// Components
+import { IconButton } from '@/components/IconButton';
+import { CheckIcon, ChevronDownIcon, CloseIcon } from '@/components/Icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
+// Hooks
+import { useSheetFocus } from '@/hooks/useSheetFocus';
 
 type Props = {
   value: string;
@@ -23,6 +27,8 @@ const NamePickerFieldComponent = ({
 }: Props) => {
   const [open, setOpen] = useState(false);
 
+  const dialogProps = useSheetFocus(open, () => setOpen(false));
+
   return (
     <>
       <button
@@ -42,6 +48,7 @@ const NamePickerFieldComponent = ({
       {open
         ? createPortal(
         <div
+          {...dialogProps}
           role="dialog"
           aria-modal="true"
           aria-label="Select a boxer"
@@ -49,17 +56,18 @@ const NamePickerFieldComponent = ({
           onClick={() => setOpen(false)}
         >
           <div
-            className="bottom-sheet is-visible"
+            className="bottom-sheet config-dialog is-visible"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="bottom-sheet__handle" aria-hidden="true" />
             <div className="bottom-sheet__header">
               <h2 className="bottom-sheet__title">Select a boxer</h2>
+              <IconButton ariaLabel="Close boxer picker" icon={<CloseIcon />} variant="ghost" onPress={() => setOpen(false)} />
             </div>
 
             {options.length === 0 ? (
-              <div className="empty-state" style={{ minHeight: 220, boxShadow: 'none' }}>
-                <h2>Roster is empty</h2>
+              <div className="boxer-picker-empty">
+                <h3>Roster is empty</h3>
                 <p>No saved boxers left to pick. Add athletes in Settings, then assign them here.</p>
                 {onManageRoster ? (
                   <PrimaryButton

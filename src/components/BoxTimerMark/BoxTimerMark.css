@@ -1,0 +1,10 @@
+.box-timer-mark {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 6px;
+}
+@media (max-width: 640px), (max-height: 450px) {
+  .box-timer-mark { width: 30px; height: 30px; border-radius: 5px; }
+}

@@ -5,8 +5,12 @@ import { useMemo, useState } from 'react';
 import { Participant, RoundConfig, Session } from '@/types/models';
 
 // Utils
+import { copyInstruction } from '@/utils/instructions';
 import { createId } from '@/utils/id';
 import { resolveRounds, sumRounds } from '@/utils/rounds';
+
+// Consts
+import { defaultIntervals } from '@/consts/defaultIntervals';
 
 export type TimingMode = 'uniform' | 'custom' | 'group' | 'pair';
 
@@ -38,7 +42,7 @@ const blankParticipant = (
     entrants: Array.from({ length: entrantCount }, () => ({ name: '' })),
     workSeconds: template.workSeconds,
     restSeconds: template.restSeconds,
-    description: template.description,
+    description: copyInstruction(template.description),
   };
 };
 
@@ -98,16 +102,16 @@ const participantsForEditing = (current?: Session): Participant[] => {
  */
 export const useRoundsConfig = (current?: Session) => {
   const [mode, setModeState] = useState<TimingMode>(() => initialModeFor(current));
-  const [rounds, setRounds] = useState(current?.rounds ?? 3);
-  const [workSeconds, setWorkSeconds] = useState(current?.workSeconds ?? 180);
-  const [restSeconds, setRestSeconds] = useState(current?.restSeconds ?? 60);
+  const [rounds, setRounds] = useState(current?.rounds ?? defaultIntervals.rounds);
+  const [workSeconds, setWorkSeconds] = useState(current?.workSeconds ?? defaultIntervals.workSeconds);
+  const [restSeconds, setRestSeconds] = useState(current?.restSeconds ?? defaultIntervals.restSeconds);
   const [roundList, setRoundList] = useState<RoundConfig[]>(() =>
     current?.roundsConfig?.length
       ? current.roundsConfig.map((round) => ({ ...round }))
       : resolveRounds({
-          rounds: current?.rounds ?? 3,
-          workSeconds: current?.workSeconds ?? 180,
-          restSeconds: current?.restSeconds ?? 60,
+          rounds: current?.rounds ?? defaultIntervals.rounds,
+          workSeconds: current?.workSeconds ?? defaultIntervals.workSeconds,
+          restSeconds: current?.restSeconds ?? defaultIntervals.restSeconds,
         }),
   );
   const [participants, setParticipants] = useState<Participant[]>(() =>
@@ -143,7 +147,7 @@ export const useRoundsConfig = (current?: Session) => {
       // Collapse back to uniform using the first round as the template.
       setRounds(roundList.length);
       setWorkSeconds(roundList[0].workSeconds);
-      setRestSeconds(Math.max(1, roundList[0].restSeconds || 60));
+      setRestSeconds(Math.max(1, roundList[0].restSeconds || defaultIntervals.restSeconds));
     }
 
     if (next === 'group' || next === 'pair') {
@@ -184,12 +188,12 @@ export const useRoundsConfig = (current?: Session) => {
 
   const addRound = () => {
     setRoundList((list) => {
-      const last = list[list.length - 1] ?? { workSeconds: 180, restSeconds: 60 };
+      const last = list[list.length - 1] ?? { workSeconds: defaultIntervals.workSeconds, restSeconds: defaultIntervals.restSeconds };
       // Carries the previous round's description over so a new round starts
       // from the same instructions instead of blank.
       return [
         ...list,
-        { workSeconds: last.workSeconds, restSeconds: last.restSeconds, description: last.description },
+        { workSeconds: last.workSeconds, restSeconds: last.restSeconds, description: copyInstruction(last.description) },
       ];
     });
   };
@@ -204,7 +208,8 @@ export const useRoundsConfig = (current?: Session) => {
       ? {
           ...previous,
           id: createId(),
-          entrants: previous.entrants.map((entrant) => ({ ...entrant })),
+          description: copyInstruction(previous.description),
+          entrants: previous.entrants.map((entrant) => ({ ...entrant, description: copyInstruction(entrant.description) })),
         }
       : blankParticipant(mode, {
           workSeconds,

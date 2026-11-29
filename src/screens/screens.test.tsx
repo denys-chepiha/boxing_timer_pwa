@@ -967,7 +967,7 @@ describe('SessionRunScreen', () => {
     await user.click(screen.getByRole('button', { name: 'Start' }));
     await waitFor(() => expect(screen.getByText('WORK')).toBeInTheDocument());
 
-    await user.click(screen.getByRole('button', { name: 'Skip round to 3s' }));
+    await user.click(screen.getByRole('button', { name: 'Skip' }));
     expect(screen.getByText('GET READY')).toBeInTheDocument(); // 3s prep before the rest
   });
 

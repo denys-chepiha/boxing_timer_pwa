@@ -9,7 +9,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { ROUND_EVEN_COLOR, ROUND_ODD_COLOR, RoundTiles, roundColor } from '@/components/RoundTiles';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { SemiCircularProgress } from '@/components/SemiCircularProgress';
-import { SessionCard } from '@/components/SessionCard';
+import { SessionCard } from '@/components/SessionCard/SessionCard';
 import { TimerDisplay } from '@/components/TimerDisplay';
 import { TimeWheelField } from '@/components/TimeWheelField';
 // Test

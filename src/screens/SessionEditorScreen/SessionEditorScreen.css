@@ -1,0 +1,154 @@
+.workout-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px;
+  padding-top: 15px;
+}
+
+.workout-fields__name,
+.workout-fields__type {
+  display: grid;
+  min-width: 0;
+  min-height: 54px;
+  align-content: center;
+  gap: 3px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-input);
+}
+
+.workout-fields__name:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.workout-fields__name .text-field {
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 680;
+  outline: none;
+  box-shadow: none;
+}
+
+.workout-fields__name > span,
+.workout-fields__type > span {
+  color: var(--color-text-muted);
+  font-size: .68rem;
+  font-weight: 740;
+  line-height: 1.1;
+}
+
+.workout-fields__type {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  text-align: left;
+}
+
+.workout-fields__type > strong {
+  grid-row: 2;
+  font-size: .84rem;
+  line-height: 24px;
+}
+
+.workout-fields__type > .icon {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.editor-grid,
+.editor-program { min-width: 0; }
+
+.round-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+}
+
+.round-stepper button {
+  width: 44px;
+  min-height: 44px;
+  border-radius: 4px;
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+  font-size: 1.35rem;
+}
+
+.round-stepper button:disabled { opacity: .4; }
+
+.round-stepper span {
+  min-width: 34px;
+  padding-inline: 2px;
+  font: 900 1.7rem/1 var(--font-display, sans-serif);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.workout-round-total {
+  color: var(--color-text-muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 680;
+}
+
+.editor-program :is(.round-config, .training-round) {
+  min-width: 0;
+  gap: 12px;
+  padding: 16px 0 21px;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+}
+
+.editor-program :is(.round-config-list, .training-panel__rounds) { gap: 0; }
+.editor-program :is(.round-config__title, .training-round__title) { font-size: 1.35rem; }
+.editor-program .training-round__identity { min-width: 0; align-self: center; }
+.editor-program .round-action { width: 42px; height: 44px; border-radius: 6px; }
+.editor-program .config-heading-row .field-label { margin: 0; }
+.editor-program .config-heading-row + .instruction-field { margin-top: 6px; }
+.editor-program .training-partner { padding: 0; background: transparent; border: 0; }
+.editor-program .training-round__toolbar { gap: 3px; }
+.editor-program .training-round__toolbar .round-action { width: 36px; }
+.editor-program .name-picker { border-radius: 6px; }
+.editor-program .required-label { font-size: .72rem; }
+
+@media (min-width: 760px) {
+  .configuration-header .workout-fields {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 22px;
+  }
+  .workout-fields__name,
+  .workout-fields__type { padding-inline: 15px; }
+  .workout-fields__type > strong { font-size: 1rem; }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(32px, 6vw, 72px);
+    align-content: start;
+    align-items: start;
+  }
+  .editor-category,
+  .editor-bell { grid-column: 1; }
+  .editor-category { grid-row: 1; }
+  .editor-bell { grid-row: 2; border-bottom: 0; }
+  .editor-program { grid-column: 2; grid-row: 1 / 4; }
+  .editor-program > .config-section:last-child { border-bottom: 0; }
+  .editor-program .time-field__value { font-size: 3.4rem; }
+}
+
+@media (orientation: landscape) and (max-height: 510px) {
+  .configuration-header .workout-fields { padding-top: 5px; }
+  .workout-fields__name, .workout-fields__type { padding-block: 4px; min-height: 44px; }
+}

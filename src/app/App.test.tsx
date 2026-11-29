@@ -71,6 +71,21 @@ describe('App navigation flow', () => {
     expect(screen.queryByText('Run B')).not.toBeInTheDocument();
   });
 
+  it('clears a search and category together when the library has no matches', async () => {
+    const user = userEvent.setup();
+    await sessionsStorage.saveAll([makeSession({ name: 'Morning bag work' })]);
+    render(<App />);
+
+    await screen.findByText('Morning bag work');
+    await user.click(screen.getByRole('button', { name: 'Running' }));
+    await user.type(screen.getByRole('searchbox'), 'missing');
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+
+    expect(screen.getByRole('searchbox')).toHaveValue('');
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Morning bag work')).toBeInTheDocument();
+  });
+
   it('deletes a program after confirmation', async () => {
     const user = userEvent.setup();
     await sessionsStorage.saveAll([makeSession({ id: 'd1', name: 'To Delete' })]);

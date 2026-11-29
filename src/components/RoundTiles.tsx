@@ -1,6 +1,9 @@
-import { CSSProperties, memo } from 'react';
+// Core
+import { CSSProperties, memo, useLayoutEffect, useRef } from 'react';
 
-import { ResolvedRound } from '@/utils/rounds';
+// Types
+import type { ResolvedRound } from '@/utils/rounds';
+// Utils
 import { formatSecondsToClock } from '@/utils/timeFormat';
 
 type Props = {
@@ -15,12 +18,28 @@ export const roundColor = (round: number): string =>
   round % 2 === 0 ? ROUND_EVEN_COLOR : ROUND_ODD_COLOR;
 
 const RoundTilesComponent = ({ rounds, currentRound, onSelect }: Props) => {
+  const tilesRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const tiles = tilesRef.current;
+    const active = tiles?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!tiles || !active) return;
+
+    const bounds = tiles.getBoundingClientRect();
+    const selected = active.getBoundingClientRect();
+    if (selected.top < bounds.top) {
+      tiles.scrollTop += selected.top - bounds.top;
+    } else if (selected.bottom > bounds.bottom) {
+      tiles.scrollTop += selected.bottom - bounds.bottom;
+    }
+  }, [currentRound, rounds]);
+
   if (rounds.length <= 1) {
     return null;
   }
 
   return (
-    <div className="round-tiles" style={{ flexWrap: 'wrap', overflowX: 'hidden' }}>
+    <div className="round-tiles" ref={tilesRef} style={{ flexWrap: 'wrap', overflowX: 'hidden' }}>
       {rounds.map((round, index) => {
         const roundNumber = index + 1;
         const isActive = roundNumber === currentRound;

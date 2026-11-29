@@ -1,0 +1,16 @@
+.chepio-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+.chepio-footer__inner {
+  display: flex;
+  max-width: 1272px;
+  justify-content: flex-end;
+  margin: auto;
+  padding: 6px max(20px, env(safe-area-inset-right));
+}
+.chepio-footer a { display: grid; min-height: 36px; align-items: center; }
+.chepio-footer img { display: block; object-fit: contain; opacity: .25; filter: grayscale(1) brightness(.25); }
+[data-theme='dark'] .chepio-footer img { filter: brightness(0) invert(1); }
+.chepio-footer a:is(:hover, :focus-visible) img { opacity: 1; filter: none; }

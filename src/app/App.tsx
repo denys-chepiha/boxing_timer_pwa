@@ -1,4 +1,5 @@
-// App
+// Components
+import { ChepioTechFooter } from '@/components/ChepioTechFooter/ChepioTechFooter';
 import { SessionsProvider } from '@/app/SessionsProvider';
 
 // Navigation
@@ -11,6 +12,7 @@ const App = () => (
   <ThemeProvider>
     <SessionsProvider>
       <RootNavigator />
+      <ChepioTechFooter />
     </SessionsProvider>
   </ThemeProvider>
 );

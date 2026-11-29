@@ -17,3 +17,5 @@ export const plainTextInputProps: Pick<
   autoCapitalize: 'off',
   spellCheck: false,
 };
+
+export const INSTRUCTION_LIMIT = 120;

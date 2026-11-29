@@ -175,3 +175,34 @@
     transition-delay: 0ms !important;
   }
 }
+
+.training-type-sheet-backdrop .training-type-sheet {
+  max-height: min(92dvh, 640px);
+  overflow-y: auto;
+  padding-inline: 20px;
+  border-radius: 14px 14px 0 0;
+  box-shadow: none;
+}
+.training-type-sheet .training-type-sheet__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 9px;
+}
+.training-type-sheet .training-type-sheet__heading h2 {
+  font: 900 2rem/1 var(--font-display, sans-serif);
+  text-transform: uppercase;
+}
+.training-type-sheet .training-type-sheet__option {
+  opacity: 1;
+  transform: none;
+  transition: background-color 150ms ease;
+  border-radius: 6px;
+}
+.training-type-sheet .training-type-sheet__option[aria-pressed='true'] { background: var(--color-surface-strong); color: var(--color-text); }
+.training-type-sheet .training-type-sheet__option[aria-pressed='true'] small { color: var(--color-text-muted); }
+.training-type-sheet .training-type-sheet__check { width: 24px; height: 24px; }
+@media (min-width: 700px) {
+  .training-type-sheet-backdrop .training-type-sheet { padding: 20px 24px; border-radius: 14px; }
+  .training-type-sheet__handle { display: none; }
+}

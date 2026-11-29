@@ -1,0 +1,15 @@
+.session-card { min-width: 0; display: flex; flex-direction: column; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-card); }
+.session-card__open { flex: 1; min-width: 0; padding: 20px; border-radius: 10px 10px 0 0; text-align: left; }
+.session-card__badge { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-muted); font: 700 .69rem/1.3 var(--font-sans); text-transform: uppercase; letter-spacing: .09em; }
+.session-card__badge::before { content: ''; background: var(--brand-orange); width: 10px; height: 7px; transform: skewX(-20deg); }
+.session-card[data-category='running'] .session-card__badge::before { background: var(--color-success); }
+.session-card[data-category='custom'] .session-card__badge::before { background: var(--signal-yellow); }
+.session-card__name { overflow-wrap: anywhere; margin: 8px 0 4px; font: 800 clamp(1.65rem, 3vw, 2.1rem)/1 var(--font-display); text-transform: uppercase; }
+.session-card__summary, .session-card__people { color: var(--color-text-muted); font-size: .855rem; line-height: 1.5; overflow-wrap: anywhere; }
+.session-card__metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; margin-top: 18px; border-radius: 5px; overflow: hidden; }
+.session-card__metric { display: flex; flex-direction: column; gap: 4px; background: var(--color-surface); padding: 11px; }
+.session-card__metric-label { font-size: .69rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .06em; }
+.session-card__metric-value { font: 800 1.45rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.session-card__footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-border); padding: 8px 14px; }
+.session-card__actions { display: flex; gap: 2px; }
+.session-card__start { min-width: 90px; border-radius: 5px; }

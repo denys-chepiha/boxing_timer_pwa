@@ -1,19 +1,28 @@
+// Core
 import { useEffect, useMemo, useState } from 'react';
-
-import { useSessions } from '@/app/SessionsProvider';
+// Components
+import { ConfigurationLayout } from '@/components/ConfigurationLayout/ConfigurationLayout';
 import { IconButton } from '@/components/IconButton';
-import { ArrowLeftIcon, PlusIcon, TrashIcon } from '@/components/Icons';
+import { PlusIcon, TrashIcon } from '@/components/Icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { TimeWheelField } from '@/components/TimeWheelField';
-import { plainTextInputProps } from '@/consts/forms';
+// Hooks
+import { useSessions } from '@/app/SessionsProvider';
 import { soundOptions, useSound } from '@/hooks/useSound';
-import { ScreenProps } from '@/navigation/RootNavigator';
+import { useTheme } from '@/theme/ThemeProvider';
+// Repositories
 import { rosterStorage } from '@/storage/rosterStorage';
 import { defaultSettings, settingsStorage } from '@/storage/settingsStorage';
-import { useTheme } from '@/theme/ThemeProvider';
-import { ThemeMode } from '@/types/models';
+// Types
+import type { ScreenProps } from '@/navigation/RootNavigator';
+import type { ThemeMode } from '@/types/models';
+// Styles
+import './SettingsScreen.css';
+// Utils
 import { notify } from '@/utils/dialog';
+// Consts
+import { plainTextInputProps } from '@/consts/forms';
 
 const themeOptions: { label: string; value: ThemeMode }[] = [
   { label: 'System', value: 'system' },
@@ -98,26 +107,13 @@ export const SettingsScreen = ({ navigation }: ScreenProps<'Settings'>) => {
   );
 
   return (
-    <main className="app-shell settings-screen screen-enter">
-      <header className="screen-topbar">
-        <IconButton
-          ariaLabel="Back"
-          icon={<ArrowLeftIcon />}
-          onPress={() => navigation.goBack()}
-        />
-        <div className="screen-topbar__title">
-          <h1>Settings</h1>
-          <p>Defaults for every workout</p>
-        </div>
-        <div style={{ width: 44 }} aria-hidden="true" />
-      </header>
-
-      <div className="scroll-area settings-content">
-        <section className="surface-section">
+    <ConfigurationLayout title="Settings" backLabel="Back" saveLabel="Save settings" onBack={() => navigation.goBack()} onSave={save}>
+      <div className="settings-grid">
+        <section className="config-section">
           <div>
-            <h2 className="section-heading">Appearance</h2>
-            <p className="section-description">
-              Follow the device or choose a theme for the gym.
+            <h2>Appearance</h2>
+            <p className="config-hint">
+              System follows your device’s theme.
             </p>
           </div>
           <SegmentedControl
@@ -128,10 +124,10 @@ export const SettingsScreen = ({ navigation }: ScreenProps<'Settings'>) => {
           />
         </section>
 
-        <section className="surface-section">
+        <section className="config-section">
           <div>
-            <h2 className="section-heading">Default bell</h2>
-            <p className="section-description">
+            <h2>Default bell</h2>
+            <p className="config-hint">
               Tap a sound to preview it. Saving applies it to all programs.
             </p>
           </div>
@@ -146,11 +142,11 @@ export const SettingsScreen = ({ navigation }: ScreenProps<'Settings'>) => {
           />
         </section>
 
-        <section className="surface-section">
+        <section className="config-section settings-roster">
           <div>
-            <h2 className="section-heading">Boxers</h2>
-            <p className="section-description">
-              Save athletes once, then assign them to rounds in group and pair training.
+            <h2>Boxers</h2>
+            <p className="config-hint">
+              Save names here to assign boxers to group and pair rounds.
             </p>
           </div>
 
@@ -197,14 +193,14 @@ export const SettingsScreen = ({ navigation }: ScreenProps<'Settings'>) => {
           )}
         </section>
 
-        <section className="surface-section">
+        <section className="config-section">
           <div>
-            <h2 className="section-heading">Get ready countdown</h2>
-            <p className="section-description">
-              Time to put your gloves on before the first round begins.
+            <h2>Get ready countdown</h2>
+            <p className="config-hint">
+              Time before the first round starts.
             </p>
           </div>
-          <div style={{ display: 'flex', maxWidth: 210 }}>
+          <div className="settings-prep-field">
             <TimeWheelField
               label="GET READY"
               valueSeconds={prepSeconds}
@@ -215,12 +211,12 @@ export const SettingsScreen = ({ navigation }: ScreenProps<'Settings'>) => {
           </div>
         </section>
 
-        <section className="surface-section">
+        <section className="config-section">
           <label className="toggle-row">
             <div className="toggle-row__copy">
-              <h2 className="section-heading">Keep screen awake</h2>
-              <p className="section-description">
-                Prevent the display from sleeping while a workout is active.
+              <h2>Keep screen awake</h2>
+              <p className="config-hint">
+                Keep the display on during a workout.
               </p>
             </div>
             <span className="toggle">
@@ -235,15 +231,7 @@ export const SettingsScreen = ({ navigation }: ScreenProps<'Settings'>) => {
           </label>
         </section>
 
-        <div className="settings-save">
-          <PrimaryButton
-            label="Save settings"
-            onPress={save}
-            size="lg"
-            style={{ width: '100%' }}
-          />
-        </div>
       </div>
-    </main>
+    </ConfigurationLayout>
   );
 };

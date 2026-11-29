@@ -1,9 +1,14 @@
-import { CSSProperties, memo } from 'react';
-
+// Core
+import { memo } from 'react';
+// Components
 import { IconButton } from '@/components/IconButton';
 import { EditIcon, PlayIcon, TrashIcon } from '@/components/Icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { Session } from '@/types/models';
+// Types
+import type { Session } from '@/types/models';
+// Styles
+import './SessionCard.css';
+// Utils
 import { isUniformRounds, resolveRounds, sumRounds } from '@/utils/rounds';
 import { formatSecondsToClock } from '@/utils/timeFormat';
 
@@ -14,14 +19,9 @@ type Props = {
   onDelete: () => void;
 };
 
-const categoryMeta = {
-  boxing: { label: 'Boxing', tone: '#2858E6' },
-  running: { label: 'Running', tone: '#7759D9' },
-  custom: { label: 'Custom', tone: '#13845D' },
-} as const;
+const categoryLabels = { boxing: 'Boxing', running: 'Running', custom: 'Custom' };
 
 const SessionCardComponent = ({ session, onPress, onEdit, onDelete }: Props) => {
-  const meta = categoryMeta[session.category];
   const rounds = resolveRounds(session);
   const displayedRoundCount = session.participants?.length ?? rounds.length;
   const totalDuration = sumRounds(rounds).total;
@@ -40,13 +40,11 @@ const SessionCardComponent = ({ session, onPress, onEdit, onDelete }: Props) => 
   );
 
   return (
-    <article
-      className="session-card"
-      style={{ '--session-tone': meta.tone } as CSSProperties}
-    >
+    <article className="session-card" data-category={session.category}>
       <button type="button" onClick={onPress} className="session-card__open">
         <div className="session-card__header">
           <div className="session-card__copy">
+            <span className="session-card__badge">{categoryLabels[session.category]}</span>
             <h2 className="session-card__name">{session.name}</h2>
             <div className="session-card__summary">
               {displayedRoundCount} rounds - {formatSecondsToClock(totalDuration)}
@@ -55,7 +53,6 @@ const SessionCardComponent = ({ session, onPress, onEdit, onDelete }: Props) => 
               <div className="session-card__people">{participantNames.join(', ')}</div>
             ) : null}
           </div>
-          <span className="session-card__badge">{meta.label}</span>
         </div>
 
         <div className="session-card__metrics">
@@ -82,7 +79,7 @@ const SessionCardComponent = ({ session, onPress, onEdit, onDelete }: Props) => 
           icon={<PlayIcon />}
           onPress={onPress}
           size="sm"
-          style={{ minWidth: 108 }}
+          className="session-card__start"
         />
         <div className="session-card__actions">
           <IconButton ariaLabel="Edit" icon={<EditIcon />} onPress={onEdit} variant="ghost" />

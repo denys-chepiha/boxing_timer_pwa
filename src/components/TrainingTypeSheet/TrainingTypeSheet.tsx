@@ -1,9 +1,14 @@
+// Core
 import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-
-import { CheckIcon } from '@/components/Icons';
-import { TimingMode } from '@/hooks/useRoundsConfig/useRoundsConfig';
-
+// Components
+import { IconButton } from '@/components/IconButton';
+import { CheckIcon, CloseIcon } from '@/components/Icons';
+// Hooks
+import { useSheetFocus } from '@/hooks/useSheetFocus';
+// Types
+import type { TimingMode } from '@/hooks/useRoundsConfig/useRoundsConfig';
+// Styles
 import './TrainingTypeSheet.css';
 
 type Option = { label: string; value: TimingMode };
@@ -41,12 +46,15 @@ const TrainingTypeSheetComponent = ({ open, value, options, onSelect, onClose }:
     return () => clearTimeout(timeoutId);
   }, [open]);
 
+  const dialogProps = useSheetFocus(mounted && open, onClose);
+
   if (!mounted) {
     return null;
   }
 
   return createPortal(
     <div
+      {...dialogProps}
       role="dialog"
       aria-modal="true"
       aria-label="Training type"
@@ -60,7 +68,7 @@ const TrainingTypeSheetComponent = ({ open, value, options, onSelect, onClose }:
         <div className="training-type-sheet__handle" aria-hidden="true" />
         <div className="training-type-sheet__heading">
           <h2>Training type</h2>
-          <p>Choose how the rounds and athletes are organised.</p>
+          <IconButton ariaLabel="Close training type" icon={<CloseIcon />} variant="ghost" onPress={onClose} />
         </div>
 
         <div className="training-type-sheet__options">

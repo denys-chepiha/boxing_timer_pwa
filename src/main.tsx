@@ -3,11 +3,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 
-// App
-import App from '@/app/App';
-
 // Styles
 import '@/styles/global.css';
+// Components
+import App from '@/app/App';
 
 const rootElement = document.getElementById('root');
 

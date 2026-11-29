@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 // Screens
 import { SessionEditorScreen } from '@/screens/SessionEditorScreen';
 import { SessionRunScreen } from '@/screens/SessionRunScreen';
-import { SessionsListScreen } from '@/screens/SessionsListScreen';
+import { SessionsListScreen } from '@/screens/SessionsListScreen/SessionsListScreen';
 import { SettingsScreen } from '@/screens/SettingsScreen';
 
 // Storage

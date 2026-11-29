@@ -2,19 +2,15 @@
 import { useEffect, useState } from 'react';
 
 // Components
+import { SettingsIcon } from '@/components/Icons';
+import { InstructionField } from '@/components/InstructionField/InstructionField';
 import { NamePickerField } from '@/components/NamePickerField';
 import { PartnerConfigSheet } from '@/components/PartnerConfigSheet/PartnerConfigSheet';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TimeWheelField } from '@/components/TimeWheelField';
 
-// Consts
-import { plainTextInputProps } from '@/consts/forms';
-
 // Hooks
 import { UseRoundsConfigResult } from '@/hooks/useRoundsConfig/useRoundsConfig';
-
-// Theme
-import { useTheme } from '@/theme/ThemeProvider';
 
 // Utils
 import { formatSecondsToClock } from '@/utils/timeFormat';
@@ -30,23 +26,6 @@ type SelectedPartner = {
   entrantIndex: number;
 } | null;
 
-const GearIcon = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    width="17"
-    height="17"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="3" />
-    <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.97 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 10 3.01V3h4v.08a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06L19.8 7l-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.96 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z" />
-  </svg>
-);
-
 /**
  * A configured Group Training round is a queue of partners. Each partner owns
  * their work interval and instruction, while the round itself controls order
@@ -57,7 +36,6 @@ export const SessionDetailsPanel = ({
   rosterOptionsFor,
   onManageRoster,
 }: Props) => {
-  const { theme } = useTheme();
   const { mode, participants } = training;
   const isPair = mode === 'pair';
   const [selectedPartner, setSelectedPartner] = useState<SelectedPartner>(null);
@@ -93,54 +71,13 @@ export const SessionDetailsPanel = ({
     }
   }, [selectedEntrant, selectedPartner]);
 
-  const labelStyle = {
-    fontSize: 14,
-    fontWeight: 800,
-    letterSpacing: 0,
-    color: theme.colors.textMuted,
-  };
-
-  const sectionStyle = {
-    borderWidth: 1,
-    borderStyle: 'solid' as const,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.card,
-    borderRadius: 20,
-    padding: 18,
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: 14,
-    boxShadow: theme.isDark ? 'none' : '0 1px 2px rgba(21, 24, 32, 0.05), 0 12px 34px rgba(21, 24, 32, 0.07)',
-  };
-
-  const actionStyle = {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderStyle: 'solid' as const,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.card,
-    color: theme.colors.textMuted,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: 18,
-    fontWeight: 900,
-    flexShrink: 0,
-  };
-
   return (
     <>
-      <section className="surface-section training-panel" style={sectionStyle}>
-        {isPair ? (
-          <div>
-            <span style={labelStyle}>Pair rounds</span>
-            <div className="section-description">
-              Choose the two boxers sharing each round.
-            </div>
-          </div>
-        ) : null}
+      <section className="config-section training-panel">
+        <div>
+          <h2>{isPair ? 'Pair rounds' : 'Group rounds'}</h2>
+          <p className="config-hint">{isPair ? 'Choose two boxers to share each round.' : 'Partners take turns in the order shown.'}</p>
+        </div>
 
         {participants.length > 0 ? (
           <div className="training-panel__rounds">
@@ -165,7 +102,7 @@ export const SessionDetailsPanel = ({
                   aria-labelledby={roundTitleId}
                 >
                   <div className="training-round__header">
-                    <div style={{ minWidth: 0, paddingTop: 2 }}>
+                    <div className="training-round__identity">
                       <div
                         id={roundTitleId}
                         className="training-round__title"
@@ -190,10 +127,6 @@ export const SessionDetailsPanel = ({
                         disabled={roundIndex === 0}
                         aria-label={`Move round ${roundIndex + 1} up`}
                         className="round-action"
-                        style={{
-                          ...actionStyle,
-                          opacity: roundIndex === 0 ? 0.4 : 1,
-                        }}
                       >
                         ↑
                       </button>
@@ -203,11 +136,6 @@ export const SessionDetailsPanel = ({
                         disabled={roundIndex === participants.length - 1}
                         aria-label={`Move round ${roundIndex + 1} down`}
                         className="round-action"
-                        style={{
-                          ...actionStyle,
-                          opacity:
-                            roundIndex === participants.length - 1 ? 0.4 : 1,
-                        }}
                       >
                         ↓
                       </button>
@@ -222,14 +150,8 @@ export const SessionDetailsPanel = ({
                               pairRoundExpanded ? null : participant.id,
                             )
                           }
-                          style={{
-                            ...actionStyle,
-                            color: pairRoundExpanded
-                              ? theme.colors.primary
-                              : theme.colors.textMuted,
-                          }}
                         >
-                          <GearIcon />
+                          <SettingsIcon size={17} />
                         </button>
                       ) : null}
                       <button
@@ -239,7 +161,6 @@ export const SessionDetailsPanel = ({
                         }
                         aria-label={`Remove round ${roundIndex + 1}`}
                         className="round-action"
-                        style={actionStyle}
                       >
                         ×
                       </button>
@@ -286,21 +207,13 @@ export const SessionDetailsPanel = ({
                           Round instructions
                           <span className="required-label">Required</span>
                         </label>
-                        <textarea
-                          {...plainTextInputProps}
+                        <InstructionField
                           id={`training-round-${participant.id}-instructions`}
                           aria-label={`Workout instructions for round ${roundIndex + 1}`}
-                          aria-required="true"
                           required
                           value={roundDescription}
-                          onChange={(event) =>
-                            training.updateParticipant(participant.id, {
-                              description: event.target.value,
-                            })
-                          }
+                          onChange={(description) => training.updateParticipant(participant.id, { description })}
                           placeholder="Describe the workout for this round"
-                          rows={2}
-                          className="text-field training-round__instructions"
                         />
                       </div>
                     </div>
@@ -370,9 +283,8 @@ export const SessionDetailsPanel = ({
                                   entrantIndex,
                                 })
                               }
-                              style={actionStyle}
                             >
-                              <GearIcon />
+                              <SettingsIcon size={17} />
                             </button>
                             {!isPair ? (
                               <button
@@ -385,7 +297,6 @@ export const SessionDetailsPanel = ({
                                     entrantIndex,
                                   )
                                 }
-                                style={actionStyle}
                               >
                                 ×
                               </button>

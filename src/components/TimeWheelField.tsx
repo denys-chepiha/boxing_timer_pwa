@@ -1,6 +1,11 @@
+// Core
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-
+import { createPortal } from 'react-dom';
+// Components
+import { EditIcon } from '@/components/Icons';
 import { PrimaryButton } from '@/components/PrimaryButton';
+// Hooks
+import { useSheetFocus } from '@/hooks/useSheetFocus';
 
 type Props = {
   label: string;
@@ -103,6 +108,7 @@ const TimeWheelFieldComponent = ({
   maxMinutes = 99,
 }: Props) => {
   const [open, setOpen] = useState(false);
+  const dialogProps = useSheetFocus(open, () => setOpen(false));
   const initial = useMemo(() => {
     const parts = toParts(valueSeconds);
     return { minutes: Math.min(maxMinutes, parts.minutes), seconds: parts.seconds };
@@ -134,19 +140,20 @@ const TimeWheelFieldComponent = ({
       <button type="button" className="time-field" onClick={handleOpen}>
         <span className="time-field__label">{label}</span>
         <span className="time-field__value">{timeText}</span>
-        <span className="time-field__action">Set interval</span>
+        <span className="time-field__action"><EditIcon size={14} /><span className="time-field__accessible-action">Set interval</span></span>
       </button>
 
-      {open ? (
+      {open ? createPortal(
         <div
+          {...dialogProps}
           role="dialog"
           aria-modal="true"
           aria-label={`${label} interval`}
-          className="sheet-backdrop is-visible"
+          className="sheet-backdrop interval-backdrop is-visible"
           onClick={() => setOpen(false)}
         >
           <div
-            className="bottom-sheet is-visible"
+            className="bottom-sheet config-dialog is-visible"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="bottom-sheet__handle" aria-hidden="true" />
@@ -192,7 +199,8 @@ const TimeWheelFieldComponent = ({
               <PrimaryButton label="Apply" onPress={handleApply} />
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );

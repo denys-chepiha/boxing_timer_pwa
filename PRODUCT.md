@@ -6,7 +6,7 @@ product
 
 ## Users
 
-Boxers, coaches, and training partners configuring and running interval workouts from a phone, often in a gym where the interface must stay legible and quick to operate.
+Boxers, coaches, and training partners configuring and running interval workouts on a phone or computer, often in a gym where they need to read the timer and coaching notes from a distance.
 
 ## Product Purpose
 
@@ -35,10 +35,14 @@ Avoid generic fitness dashboards, decorative gamification, and navigation that u
   plus rest time except on the final round.
 - Partners work one after another and inherit the round settings unless their
   work time, rest time, or instructions are explicitly overridden.
-- The live timer always shows the active partner’s name and instructions.
+- During work, the timer shows the active partner’s name and instructions. During recovery, it shows the next partner and their instructions, including a change of partner within the same configured round.
 - Adding a round copies the previous round’s shared settings, partner queue,
   and partner overrides, then allows independent editing.
 - Partner configuration opens as a bottom sheet; workout-type selection and partner settings never replace the persistent workout editor header.
+
+## Round Instructions
+
+The live timer shows the upcoming work interval’s instructions throughout recovery. In pair training, it identifies each partner when their instructions differ. New notes are limited to 120 characters. Longer notes saved by earlier versions remain readable.
 
 ## Accessibility & Inclusion
 
